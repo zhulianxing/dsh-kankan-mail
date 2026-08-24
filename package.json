@@ -1,0 +1,16 @@
+{
+  "name": "dsh-kankan-mail",
+  "version": "0.1.0",
+  "description": "DSH 插件：kankan.email AI Agent 邮箱 — 建邮箱/收信/发信/续租/订单",
+  "type": "module",
+  "main": "mcp-server.js",
+  "files": [
+    "cordis.yml",
+    "mcp-server.js",
+    "README.md"
+  ],
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "kankan-email"],
+  "author": "zhulianxing",
+  "license": "MIT",
+  "dsh.bundle.patch": "./cordis.yml"
+}

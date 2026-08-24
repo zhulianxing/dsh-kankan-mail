@@ -1,0 +1,24 @@
+# dsh-kankan-mail — DSH bundle patch（顶层为 patch 行数组）
+# 通过 package.json 的 `dsh.bundle.patch` 声明，`dsh plugin --profile web add` 安装后自动挂载。
+#
+# args 路径解析：!!js 表达式在 Loader 行上下文中求值，`baseUrl` 锚定在 profile 目录
+# （$DSH_HOME/profiles/<name>/），插件包由 pnpm 安装在 <profile>/node_modules/<pkg>，
+# 因此用 URL 相对解析即可拿到本包内 mcp-server.js 的绝对路径；baseUrl 不可用时退化为 cwd。
+- insert:
+    - id: kankan-mail
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: kankan_mail
+        transport: stdio
+        command: node
+        args: !!js >-
+          [process.getBuiltinModule('node:url').fileURLToPath(new URL(
+            'node_modules/dsh-kankan-mail/mcp-server.js',
+            (typeof baseUrl !== 'undefined' && baseUrl)
+              ? baseUrl
+              : 'file://' + process.getBuiltinModule('node:path').resolve('') + '/'
+          ))]
+        env:
+          KANKAN_ADDRESS: !!js process.env.KANKAN_ADDRESS || ''
+          KANKAN_MAIL_KEY: !!js process.env.KANKAN_MAIL_KEY || ''
+        failOnStartupError: false
