@@ -9,8 +9,24 @@
     "mcp-server.js",
     "README.md"
   ],
-  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "kankan-email", "model-context-protocol", "mcp-server", "email", "ai-agent", "mailbox"],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "kankan-email",
+    "model-context-protocol",
+    "mcp-server",
+    "email",
+    "ai-agent",
+    "mailbox"
+  ],
   "author": "zhulianxing",
   "license": "MIT",
-  "dsh.bundle.patch": "./cordis.yml"
+  "dsh.bundle.patch": "./cordis.yml",
+  "bin": {
+    "dsh-kankan-mail": "./mcp-server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }
